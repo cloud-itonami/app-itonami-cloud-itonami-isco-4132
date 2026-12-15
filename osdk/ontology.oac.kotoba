@@ -1,0 +1,122 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isco-4132
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.dataentrypracticeisco4132.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isco-4132")
+  (:iri-base "https://itonami.cloud/ns/data-entry-practice-isco-4132#")
+
+  (class :data-entry-practice-isco-4132/ScannedDocument
+    (:extends [:kotoba/Resource])
+    (:implements [:data-entry-practice-isco-4132/DomainGovernedArtifact])
+    (:primary-key :data-entry-practice-isco-4132/entityId)
+    (:required [:data-entry-practice-isco-4132/entityId :data-entry-practice-isco-4132/sourceFormat :data-entry-practice-isco-4132/ocrConfidence :data-entry-practice-isco-4132/scanTimestamp :data-entry-practice-isco-4132/pageCount :data-entry-practice-isco-4132/isVerified])
+    (:invariant "For every GovernorDecision with riskLevel in {high, safety-critical}, humanSignOffRequired must be true and a linked PracticeOperator must e")
+    (:meaning "Enforces that no high or safety-critical action proceeds without an explicit governor decision and, where required, human sign-off."))
+
+  (class :data-entry-practice-isco-4132/DataEntryRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:data-entry-practice-isco-4132/DomainGovernedArtifact])
+    (:primary-key :data-entry-practice-isco-4132/entityId)
+    (:required [:data-entry-practice-isco-4132/entityId :data-entry-practice-isco-4132/fieldCount :data-entry-practice-isco-4132/entryTimestamp :data-entry-practice-isco-4132/validationStatus :data-entry-practice-isco-4132/accuracyScore :data-entry-practice-isco-4132/requiresGovernorApproval])
+    (:invariant "For every DataEntryRecord, there exists exactly one ScannedDocument linked via scannedDocumentYieldsRecord, and that document is linked to a")
+    (:meaning "Guarantees that every DataEntryRecord traces back to exactly one ScannedDocument produced by a registered ScanningRobot."))
+
+  (class :data-entry-practice-isco-4132/GovernorDecision
+    (:extends [:kotoba/Resource])
+    (:implements [:data-entry-practice-isco-4132/DomainGovernedArtifact])
+    (:primary-key :data-entry-practice-isco-4132/entityId)
+    (:required [:data-entry-practice-isco-4132/entityId :data-entry-practice-isco-4132/decisionOutcome :data-entry-practice-isco-4132/decisionTimestamp :data-entry-practice-isco-4132/riskLevel :data-entry-practice-isco-4132/humanSignOffRequired :data-entry-practice-isco-4132/rationale])
+    (:invariant "Once an AuditLedgerEntry has isImmutable set to true, no subsequent mutation of any linked GovernorDecision or DataEntryRecord property may")
+    (:meaning "Ensures the audit ledger maintains a complete, tamper-evident history of all governance and data events."))
+
+  (class :data-entry-practice-isco-4132/ScanningRobot
+    (:extends [:kotoba/Resource])
+    (:implements [:data-entry-practice-isco-4132/DomainGovernedArtifact])
+    (:primary-key :data-entry-practice-isco-4132/entityId)
+    (:required [:data-entry-practice-isco-4132/entityId :data-entry-practice-isco-4132/robotModel :data-entry-practice-isco-4132/operationalStatus :data-entry-practice-isco-4132/lastCalibration :data-entry-practice-isco-4132/dailyCapacity :data-entry-practice-isco-4132/isOnline])
+    (:invariant "A ScanningRobot may only produce ScannedDocument records; it must never directly create or modify DataEntryRecord or GovernorDecision instan")
+    (:meaning "Defines the boundary between robot-initiated physical actions and governor-gated logical actions."))
+
+  (class :data-entry-practice-isco-4132/AuditLedgerEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:data-entry-practice-isco-4132/DomainGovernedArtifact])
+    (:primary-key :data-entry-practice-isco-4132/entityId)
+    (:required [:data-entry-practice-isco-4132/entityId :data-entry-practice-isco-4132/eventType :data-entry-practice-isco-4132/eventTimestamp :data-entry-practice-isco-4132/actorIdentifier :data-entry-practice-isco-4132/payloadHash :data-entry-practice-isco-4132/isImmutable])
+    (:invariant "For every PracticeOperator linked to a GovernorDecision requiring human sign-off, that operator's isAvailable must be true at the time of de")
+    (:meaning "Prevents routing of human sign-off requests to unavailable operators."))
+
+  (class :data-entry-practice-isco-4132/PracticeOperator
+    (:extends [:kotoba/Resource])
+    (:implements [:data-entry-practice-isco-4132/DomainGovernedArtifact])
+    (:primary-key :data-entry-practice-isco-4132/entityId)
+    (:required [:data-entry-practice-isco-4132/entityId :data-entry-practice-isco-4132/operatorName :data-entry-practice-isco-4132/signOffCount :data-entry-practice-isco-4132/lastActive :data-entry-practice-isco-4132/certificationLevel :data-entry-practice-isco-4132/isAvailable])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "The human operator who oversees the independent data entry practice and provides sign-off on safety-critical actions."))
+
+  (relation :data-entry-practice-isco-4132/scannedDocumentYieldsRecord
+    (:from :data-entry-practice-isco-4132/ScannedDocument)
+    (:to :data-entry-practice-isco-4132/DataEntryRecord)
+    (:foreign-key :data-entry-practice-isco-4132/entityId))
+
+  (relation :data-entry-practice-isco-4132/governorDecisionGatesRecord
+    (:from :data-entry-practice-isco-4132/GovernorDecision)
+    (:to :data-entry-practice-isco-4132/DataEntryRecord)
+    (:foreign-key :data-entry-practice-isco-4132/entityId))
+
+  (relation :data-entry-practice-isco-4132/scanningRobotProcessesDocument
+    (:from :data-entry-practice-isco-4132/ScanningRobot)
+    (:to :data-entry-practice-isco-4132/ScannedDocument)
+    (:foreign-key :data-entry-practice-isco-4132/entityId))
+
+  (relation :data-entry-practice-isco-4132/auditLedgerRecordsDecision
+    (:from :data-entry-practice-isco-4132/AuditLedgerEntry)
+    (:to :data-entry-practice-isco-4132/GovernorDecision)
+    (:foreign-key :data-entry-practice-isco-4132/entityId))
+
+  (relation :data-entry-practice-isco-4132/practiceOperatorSignsOffDecision
+    (:from :data-entry-practice-isco-4132/PracticeOperator)
+    (:to :data-entry-practice-isco-4132/GovernorDecision)
+    (:foreign-key :data-entry-practice-isco-4132/entityId))
+
+  (action :data-entry-practice-isco-4132/initiate-document-scan
+    (:target :data-entry-practice-isco-4132/ScannedDocument)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Command the scanning robot to feed and OCR-scan a physical document, creating a new ScannedDocument record."))
+
+  (action :data-entry-practice-isco-4132/submit-data-entry
+    (:target :data-entry-practice-isco-4132/DataEntryRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Create a new DataEntryRecord from extracted OCR data, flagging whether governor approval is required."))
+
+  (action :data-entry-practice-isco-4132/approve-governor-decision
+    (:target :data-entry-practice-isco-4132/GovernorDecision)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Record a governor approval on a pending decision, enforcing human sign-off for high or safety-critical risk levels."))
+
+  (action :data-entry-practice-isco-4132/calibrate-scanning-robot
+    (:target :data-entry-practice-isco-4132/ScanningRobot)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Trigger a calibration cycle on the scanning robot and update the lastCalibration timestamp."))
+
+  (action :data-entry-practice-isco-4132/seal-audit-ledger-entry
+    (:target :data-entry-practice-isco-4132/AuditLedgerEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Mark an audit ledger entry as immutable, preventing any future modification."))
+
+  (action :data-entry-practice-isco-4132/register-practice-operator
+    (:target :data-entry-practice-isco-4132/PracticeOperator)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Register a new human operator with certification level and availability status for the practice."))
+
+)
