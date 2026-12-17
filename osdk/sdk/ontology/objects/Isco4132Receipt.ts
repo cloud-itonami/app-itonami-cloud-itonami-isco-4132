@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ScannedDocument } from './ScannedDocument.js';
+import type { Isco4132SchemeEntry } from './Isco4132SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,26 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace ScanningRobot {
+export namespace Isco4132Receipt {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
-    | 'dailyCapacity'
     | 'egressPermitted'
-    | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isOnline'
-    | 'lastCalibration'
-    | 'operationalStatus'
-    | 'robotModel'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly processedDocuments: ScannedDocument.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Isco4132SchemeEntry>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -44,21 +52,9 @@ export namespace ScanningRobot {
     /**
      *   property status: active
      *
-     *   display name: 'DailyCapacity'
-     */
-    readonly dailyCapacity: $PropType['integer'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'EgressPermitted'
      */
     readonly egressPermitted: $PropType['boolean'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'EntityId'
-     */
-    readonly entityId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -74,27 +70,39 @@ export namespace ScanningRobot {
     /**
      *   property status: active
      *
-     *   display name: 'IsOnline'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isOnline: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastCalibration'
+     *   display name: 'ReceiptId'
      */
-    readonly lastCalibration: $PropType['timestamp'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'OperationalStatus'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly operationalStatus: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RobotModel'
+     *   display name: 'RootCid'
      */
-    readonly robotModel: $PropType['string'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -107,38 +115,44 @@ export namespace ScanningRobot {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<ScanningRobot, ScanningRobot.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco4132Receipt, Isco4132Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ScanningRobot.Props = keyof ScanningRobot.Props,
-  > = $Osdk.Instance<ScanningRobot, OPTIONS, K>;
+    K extends keyof Isco4132Receipt.Props = keyof Isco4132Receipt.Props,
+  > = $Osdk.Instance<Isco4132Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ScanningRobot.Props = keyof ScanningRobot.Props,
+    K extends keyof Isco4132Receipt.Props = keyof Isco4132Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface ScanningRobot extends $ObjectTypeDefinition {
+export interface Isco4132Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'ScanningRobot';
-  primaryKeyApiName: 'entityId';
+  apiName: 'Isco4132Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: ScanningRobot.ObjectSet;
-    props: ScanningRobot.Props;
-    linksType: ScanningRobot.Links;
-    strictProps: ScanningRobot.StrictProps;
-    requiredProps: 'entityId';
-    apiName: 'ScanningRobot';
-    description: 'The physical document-scanning robot that performs feeding and OCR-assist scanning under actor governance.';
-    displayName: 'Scanning Robot';
+    objectSet: Isco4132Receipt.ObjectSet;
+    props: Isco4132Receipt.Props;
+    linksType: Isco4132Receipt.Links;
+    strictProps: Isco4132Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isco4132Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISCO-4132.';
+    displayName: 'ISCO-4132 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,18 +160,24 @@ export interface ScanningRobot extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      processedDocuments: $ObjectMetadata.Link<ScannedDocument, true>;
+      schemeEntry: $ObjectMetadata.Link<Isco4132SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'entityId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -167,21 +187,9 @@ export interface ScanningRobot extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'DailyCapacity'
-       */
-      dailyCapacity: $PropertyDef<'integer', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'EgressPermitted'
        */
       egressPermitted: $PropertyDef<'boolean', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'EntityId'
-       */
-      entityId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -197,27 +205,39 @@ export interface ScanningRobot extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsOnline'
+       *   display name: 'OntologyVerificationState'
        */
-      isOnline: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastCalibration'
+       *   display name: 'ReceiptId'
        */
-      lastCalibration: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OperationalStatus'
+       *   display name: 'RepositoryAnchorId'
        */
-      operationalStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RobotModel'
+       *   display name: 'RootCid'
        */
-      robotModel: $PropertyDef<'string', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -230,22 +250,28 @@ export interface ScanningRobot extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.ScanningRobot';
+    rid: 'ri.Isco4132Receipt';
     status: 'ACTIVE';
-    titleProperty: 'entityId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const ScanningRobot = {
+export const Isco4132Receipt = {
   type: 'object',
-  apiName: 'ScanningRobot',
+  apiName: 'Isco4132Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'entityId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.ScanningRobot',
+    rid: 'ri.Isco4132Receipt',
   },
-} satisfies ScanningRobot & { internalDoNotUseMetadata: { rid: string } } as ScanningRobot;
+} satisfies Isco4132Receipt & { internalDoNotUseMetadata: { rid: string } } as Isco4132Receipt;

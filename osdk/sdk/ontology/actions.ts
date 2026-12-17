@@ -1,6 +1,3 @@
-export { approveGovernorDecision } from './actions/approveGovernorDecision.js';
-export { calibrateScanningRobot } from './actions/calibrateScanningRobot.js';
-export { initiateDocumentScan } from './actions/initiateDocumentScan.js';
-export { registerPracticeOperator } from './actions/registerPracticeOperator.js';
-export { sealAuditLedgerEntry } from './actions/sealAuditLedgerEntry.js';
-export { submitDataEntry } from './actions/submitDataEntry.js';
+export { confirmTaxonomyScheme } from './actions/confirmTaxonomyScheme.js';
+export { recordCrosswalkEdge } from './actions/recordCrosswalkEdge.js';
+export { registerConceptNode } from './actions/registerConceptNode.js';
